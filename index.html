@@ -239,6 +239,17 @@
             </div>
         </div>
 
+
+</div>
+<div class="question-panel" id="quiz-container"></div>
+
+<div class="question-panel" id="results" style="display:none;">
+    <h2>Ujian Selesai!</h2>
+    <p>Silakan klik tombol di bawah untuk melihat hasil lengkap Anda.</p>
+    <button class="btn btn-primary" onclick="showScore()">Lihat Skor dan Pembahasan</button>
+    
+    <div id="score-output"></div>
+</div>
         <div class="question-panel" id="quiz-container"></div>
 
         <div class="question-panel" id="results" style="display:none;">
@@ -259,6 +270,31 @@
     </div>
 
     <script>
+        let currentCategory = '';
+
+function setActiveCategory(pkgKey) {
+    if (pkgKey) {
+        currentCategory = String(pkgKey).replace(/_\d+$/, '');
+    }
+    const navTop = document.getElementById('quiz-nav-top');
+    if (navTop) {
+        navTop.style.display = 'block';
+    }
+}
+
+function backToPackages() {
+    const navTop = document.getElementById('quiz-nav-top');
+    const quizBox = document.getElementById('quiz-container');
+    const resultsBox = document.getElementById('results');
+
+    if (navTop) navTop.style.display = 'none';
+    if (quizBox) quizBox.style.display = 'none';
+    if (resultsBox) resultsBox.style.display = 'none';
+
+    if (currentCategory && typeof openPackages === 'function') {
+        openPackages(currentCategory);
+    }
+}
         const VIP_ALL_ACCESS_CODE = "ADIONVIP"; //deklarasi fungsi unt kode VIP soal
 
         const paket3Questions = [
@@ -3527,6 +3563,7 @@ if (!isExamUnlocked(examKey, targetExam)) {
             clearInterval(timerInterval);
 
             currentExamKey = examKey;
+setActiveCategory(examKey); // <-- taruh di bawahnya
             currentQuestions = exam.questions.map(q => ({ ...q, played: false }));
             userAnswers = new Array(currentQuestions.length).fill(null);
             currentIndex = 0;
@@ -3612,10 +3649,12 @@ if (!isExamUnlocked(examKey, targetExam)) {
                 <div class="options">
                     ${optionsHtml}
                 </div>
-                <div class="nav-buttons">
-                    <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="prevQuestion()">← Sebelumnya</button>
-                    ${nextBtnHtml}
-                </div>
+
+                <div class="nav-buttons" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+    <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="prevQuestion()">← Sebelumnya</button>
+    <button type="button" class="btn btn-secondary" onclick="backToPackages()">Kembali ke Paket</button>
+    ${nextBtnHtml}
+</div>
             `;
 
             updateSidebarNav();
