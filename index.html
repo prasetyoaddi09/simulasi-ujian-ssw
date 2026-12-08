@@ -56,6 +56,22 @@
             margin: auto;
         }
         .exam-card { 
+            .lock-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: bold;
+    background-color: #ffe8e8;
+    color: #b71c1c;
+    border: 1px solid #f5b7b1;
+}
+.lock-badge.unlocked {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border-color: #a5d6a7;
+}
             border: 2px solid #007bff; 
             border-radius: 10px; 
             padding: 20px; 
@@ -122,7 +138,7 @@
         
         <div class="marquee-box">
             <marquee direction="left" scrollamount="8">
-                📢 Dibuka kelas SSW: Pengolahan Makanan, Restoran, Konstruksi, Perawatan Mobil, Manufaktur. Jika butuh info Job Matching Hubungi 081 31 7373 31 📢
+                📢 Dibuka kelas SSW: Pengolahan Makanan, Restoran, Konstruksi, Perawatan Mobil, Manufaktur. Modul All SSW Hubungi 081 31 7373 31 📢
             </marquee>
         </div>
     </div>
@@ -133,20 +149,20 @@
             <h2>Pilih Jenis Ujian</h2>
             <div class="exam-card-grid">
                 
-                <div class="exam-card" onclick="startQuiz('dasar')">
+                <div class="exam-card" onclick="startQuiz('jft')">
                     <h3>Ujian 1: Simulasi JFT A2</h3>
                     <p>Konsep dasar Bahasa Jepang.</p>
                     <p>Jumlah Soal: 5 | Waktu: 5 Menit</p>
                 </div>
                 
-                <div class="exam-card" onclick="startQuiz('lanjutan')">
+                <div class="exam-card" onclick="startQuiz('kaigo indonesia')">
                     <h3>Ujian 2: Simulasi Kaigo Indonesia</h3>
                     <p>Konsep Dasar Perawatan Lansia.</p>
                     <p>Jumlah Soal: 3 | Waktu: 3 Menit</p>
                 </div>
                 
-                <div class="exam-card" onclick="startQuiz('programming')">
-                    <h3>Ujian 3: Simulasi Kaigo Jepang (SSW)</h3>
+                <div class="exam-card" onclick="startQuiz('kaigo jepang')">
+                    <h3>Ujian 3: Simulasi Kaigo Jepang </h3>
                     <p>Konsep Dasar Perawatan Lansia Bahasa Jepang.</p>
                     <p>Jumlah Soal: 15 | Waktu: 20 Menit</p>
                 </div>
@@ -170,7 +186,7 @@
                 </div>
                 
                 <div class="exam-card" onclick="startQuiz('restoran')">
-                    <h3>Ujian 7: Simulasi SSW Restoran (BARU)</h3>
+                    <h3>Ujian 7: Simulasi SSW Restoran </h3>
                     <p>Higiene, Bahan Makanan, dan Servis.</p>
                     <p>Jumlah Soal: 45 | Waktu: 60 Menit</p>
                 </div>
@@ -243,6 +259,8 @@
     </div>
 
     <script>
+        const VIP_ALL_ACCESS_CODE = "ADIONVIP"; //deklarasi fungsi unt kode VIP soal
+
         const paket3Questions = [
             {
                 question: "床材（ゆかざい）を、ビニル床（ゆか）、陶磁器質（とうじきしつ）タイル、フローリング、タイルカーペット、たたみの順（じゅん）に並（なら）べました。公式（こうしき）1号（ごう）教材（きょうざい）の5分類（ごぶんるい）に合（あ）わせた、正（ただ）しい分類名（ぶんるいめい）の並（なら）びはどれですか。",
@@ -687,106 +705,84 @@
         ];
 
         const EXAM_DATA = {
-            'dasar': {
+            'jft': {
                 name: 'Ujian 1: Simulasi JFT A2',
                 time: 300,
+               
                 questions: [
-                    { question: "Manakah algoritma penjadwalan CPU yang menggunakan Time Quantum (Kuanta Waktu) untuk memastikan keadilan bagi semua proses?", options: ["FCFS", "SJF", "Round Robin (RR)", "Priority Scheduling"], answer: "Round Robin (RR)", image: null, audioFile: null, played: false },
-                    { question: "Perhatikan gambar di bawah yang menunjukkan struktur jaringan. Struktur topologi apakah yang ditunjukkan oleh diagram tersebut?", options: ["Topologi Bus", "Topologi Ring", "Topologi Mesh", "Topologi Star"], answer: "Topologi Star", image: "foto.jpg", audioFile: null, played: false },
-                    { question: "Apa singkatan dari 'GUI' dalam konteks antarmuka pengguna pada sistem operasi?", options: ["General User Interface", "Graphical User Interaction", "Graphical User Interface", "Global Utility Integration"], answer: "Graphical User Interface", image: null, audioFile: null, played: false },
-                    { question: "Berdasarkan gambar, bagian mana yang menunjukkan output dari suatu proses data?", options: ["Input Unit", "Central Processing Unit", "Memory Unit", "Output Unit"], answer: "Output Unit", image: "https://via.placeholder.com/400x150?text=Diagram+Dasar+Komputer+(Input-Proses-Output)", audioFile: null, played: false },
                     {
-                        question: "Dengarkan percakapan tersebut. Berdasarkan audio, apa yang dibeli oleh pembicara A? (Lihat gambar untuk referensi visual)",
-                        options: ["Susu dan Roti", "Telur dan Sayuran", "Buku dan Pensil", "Nasi dan Ikan"],
-                        answer: "Telur dan Sayuran", 
-                        image: "gambar_choukai5.png", 
-                        audioFile: "audio_jft.mp3", 
-                        played: false 
-                    }
+                        question: "", //tulis soal dsini
+                        options: [//tulis opsi jawaban
+                            "",
+                            "",
+                            "",
+                            ""
+                        ],
+                        answer: "）",//jawaban bnr disini
+                        image: null, audioFile: null, played: false
+                    },
                 ]
             },
-            'lanjutan': {
-                name: 'Ujian Jaringan Lanjutan',
+            'kaigo indonesia': {
+                name: 'Ujian 2: Simulasi Kaigo Indonesia',
                 time: 180,
                 questions: [
-                    { question: "Protokol apa yang digunakan untuk secara dinamis memberikan alamat IP ke perangkat jaringan?", options: ["DNS", "DHCP", "ARP", "ICMP"], answer: "DHCP", image: null, audioFile: null, played: false },
-                    { question: "Metode pengalamatan jaringan yang mengurangi ukuran domain broadcast adalah...", options: ["Routing", "Subnetting", "Switching", "Multiplexing"], answer: "Subnetting", image: null, audioFile: null, played: false },
-                    { question: "Perangkat yang beroperasi di layer 3 (Network Layer) model OSI adalah...", options: ["Hub", "Switch", "Bridge", "Router"], answer: "Router", image: null, audioFile: null, played: false }
+                     {
+                        question: "",
+                        options: [
+                            "",
+                            "",
+                            "",
+                            ""
+                        ],
+                        answer: "）",
+                        image: null, audioFile: null, played: false
+                    },
                 ]
             },
-            'programming': {
-                name: 'Ujian 3: Simulasi Kaigo Jepang (SSW)',
+            'kaigo jepang': {
+                name: 'Ujian 3: Simulasi Kaigo Jepang',
                 time: 1200,
+                locked: true,
+                code: 'KAIGO2026',//kode akses soal, jika dihilangkan maka kode akses akan sama semua jadi ADIONVIP
                 questions: [
-                    { question: "「デンブ」（でんぶ）の和語（わご）はどれですか。", options: ["ひざ（膝）", "あたま（頭）", "てくび（手首）", "しり（尻）"], answer: "しり（尻）", image: null, audioFile: null, played: false },
-                    { question: "「体位変換（たいいへんかん）」の意味（いみ）はどれですか", options: ["服（ふく）を着（き）替（か）えること", "ベッドから車椅子（くるまいす）に移（うつ）ること", "寝（ね）ている人（ひと）の向（む）きを変（か）えること", "トイレ（といれ）に行（い）くこと"], answer: "寝（ね）ている人（ひと）の向（む）きを変（か）えること", image: null, audioFile: null, played: false },
-                    { question: "右肩麻痺（みぎかたまひ）の利用者（りようしゃ）に服（ふく）を着（き）てもらう時（とき）の正（ただ）しい手順（てじゅん）はどれですか。（袖（そで）を通（とお）す際（さい））", options: ["どちらでもよ（よ）いです", "頭（あたま）からかぶせます", "左手（ひだりて）から服（ふく）を着（き）ます", "右手（みぎて）から服（ふく）を着（き）ます"], answer: "右手（みぎて）から服（ふく）を着（き）ます", image: null, audioFile: null, played: false },
-                    { question: "杖（つえ）を使（つか）って歩（ある）くことを介護（かいご）の用語（ようご）で何（なん）と言（い）いますか。", options: ["入浴（にゅうよく）", "排泄（はいせつ）", "更衣（こうい）", "歩行（ほこう）"], answer: "歩行（ほこう）", image: null, audioFile: null, played: false },
-                    { question: "食事後（しょくじご）に体重（たいじゅう）を測（はか）った場合（ばあい）、モジュールに記載（きさい）された結果（けっか）として考（かんが）えられることはどれですか。", options: ["体重（たいじゅう）が変（か）わりません", "体重（たいじゅう）が増（ふ）えます", "体重（たいじゅう）が少（すく）なくなります", "測（はか）ることができません"], answer: "体重（たいじゅう）が増（ふ）えます", image: null, audioFile: null, played: false },
-                    { question: "佐藤（さとう）さんが洗面所（せんめんじょ）（せんめんじょ）で転倒（てんとう）した、モジュールに記載（きさい）された直接的（ちょくせつてき）な原因（げんいん）はどれですか", options: ["部屋（へや）が暗（くら）かったです", "床（ゆか）に水（みず）がたくさんありました", "手摺（てす）りがありませんでした", "佐藤（さとう）さんは、スリパ（すりっぱ）を履（は）きました"], answer: "床（ゆか）に水（みず）がたくさんありました", image: null, audioFile: null, played: false },
-                    { question: "食事（しょくじ）の準備（じゅんび）として、利用者（りようしゃ）にテーブル（てーぶる）を拭（ふ）いてもらい、箸（はし）を並（なら）べてもらう活動（かつどう）はどれですか", options: ["体重（たいじゅう）が少（すく）なくなります", "食事（しょくじ）の前（まえ）に、テーブル（てーぶる）をふきます。", "家族（かぞく）と練習（れんしゅう）をします", "橋（はし）とスプーン（すぷーん）で食事（しょくじ）をします"], answer: "食事（しょくじ）の前（まえ）に、テーブル（てーぶる）をふきます。", image: null, audioFile: null, played: false },
-                    { question: "利用者（りようしゃ）がご飯（はん）を箸（はし）で食（た）べ、味噌汁（みそしる）をスプーン（すぷーん）で飲（の）む場合（ばあい）、食事方法（しょくじほうほう）の結論（けつろん）はどれですか", options: ["全（ぜん）て介護（かいご）が必要です（ひつようです）", "橋（はし）だけを使（つか）います", "スプーン（すぷーん）だけを使（つか）います", "箸（はし）とスプーン（すぷーん）で食事（しょくじ）をします"], answer: "箸（はし）とスプーン（すぷーん）で食事（しょくじ）をします", image: null, audioFile: null, played: false },
-                    { question: "「せんたくもの（洗濯物）をかわいたら、きれいに...」の続（つづ）きとして正（ただ）しいのはどれですか。", options: ["ぬぎました（脱（ぬ）ぎました）", "あらいました（洗（あら）いました）", "ほしました（干（ほ）しました）", "たたみました（畳（たた）みました）"], answer: "たたみました（畳（たた）みました）", image: null, audioFile: null, played: false },
-                    { question: "歯（は）が痛（いた）くて肉（にく）が食（た）べられない利用者（りようしゃ）が、肉（にく）を小（ちい）さく切（き）ってもらうよう要望（ようぼう）しました。この要望（ようぼう）に対応（たいおう）するのは誰（だれ）ですか。", options: ["介護職（かいごしょく）", "調理師（ちょうりし）", "看護師（かんごし）", "医師（いし）"], answer: "調理師（ちょうりし）", image: null, audioFile: null, played: false },
-                    { question: "利用者（りようしゃ）が食事（しょくじ）を残（のこ）し、リーダー（りーだー）が介護職（かいごしょく）に看護師（かんごし）に相談（そうだん）（そうだん）するように指示（しじ）しました。この行為（こうい）を表（あらわ）すのはどれですか", options: ["介護職（かいごしょく）は、調理師（ちょうりし）に相談（そうだん）します", "家族（かぞく）に連絡（れんらく）します。", "自分（じぶん）で食事（しょくじ）のメニュー（めにゅー）を変（か）えます", "介護職（かいごしょく）は、看護師（かんごし）に相談（そうだん）します。"], answer: "介護職（かいごしょく）は、看護師（かんごし）に相談（そうだん）します。", image: null, audioFile: null, played: false },
-                    { question: "ボタン（ぼたん）付（つ）きの服（ふく）を自分（じぶん）で着（き）るのに時間（じかん）がかかる利用者（りようしゃ）の能力（のうりょく）について、モジュールに記載（きさい）されている結論（けつろん）はどれですか。", options: ["佐藤（さとう）さんは更衣（こうい）ができません", "全（すべ）て介護（かいご）が必要（ひつよう）です", "着替（きが）えをやめます", "佐藤（さとう）さんは更衣（こうい）ができます"], answer: "佐藤（さとう）さんは更衣（こうい）ができます", image: null, audioFile: null, played: false },
-                    { question: "家族（かぞく）と外出（がいしゅつ）する１５分前（ふんまえ）にトイレ（といれ）誘導（ゆうどう）し、一緒（いっしょ）に玄関（げんかん）まで送（おく）る活動（かつどう）は、何（なん）と結論（けつろん）づけられましたか。", options: ["食事（しょくじ）の介護（かいご）です", "リハビリテーション（りはびりてーしょん）です", "家族（かぞく）と練習（れんしゅう）をします", "体重（たいじゅう）測定（そくてい）です"], answer: "リハビリテーション（りはびりてーしょん）です", image: null, audioFile: null, played: false },
-                    { question: "左耳（ひだりみみ）が聞き取（ききと）りにくくても、右耳（みぎみみ）で聞き取（ききと）れる利用者（りようしゃ）の「話（はな）す」能力（のうりょく）について、正（ただ）しいのはどれですか", options: ["話（はな）すことができます。", "話（はな）すことができません", "全（ぜん）く（たく）聞こえません", "手話（しゅわ）しか使（つか）えません。"], answer: "話（はな）すことができます。", image: null, audioFile: null, played: false },
-                    { question: "「入浴（にゅうよく）ができないので、体（からだ）を...」と続（つづ）く場合（ばあい）、次（つぎ）に来（く）るべき正（ただ）しい行動（こうどう）はどれですか", options: ["体（からだ）を洗（あら）います", "体（からだ）を拭（ふ）きます", "体（からだ）を動（うご）かします", "体（からだ）を温（あたた）めます"], answer: "体（からだ）を拭（ふ）きます", image: null, audioFile: null, played: false }
+                   {
+                        question: "",
+                        options: [
+                            "",
+                            "",
+                            "",
+                            ""
+                        ],
+                        answer: "）",
+                        image: null, audioFile: null, played: false
+                    },
                 ]
             },
             'restoran': {
                 name: 'Ujian 7: Simulasi SSW Restoran',
                 time: 3600,
                 questions: [
-                    { question: "鶏(にわとり)の卵(たまご)についている細菌(さいきん)は何(なん)ですか。", options: ["セレウス菌(きん)", "腸炎(ちょうえん)ビブリオ", "サルモネラ属(ぞく)菌(きん)"], answer: "サルモネラ属(ぞく)菌(きん)", image: null, audioFile: null, played: false },
-                    { question: "食中毒(しょくちゅうどく)予防(よぼう)の3原則(げんそく)は正(ただ)しいものを一つ(ひとつ)選(えら)びなさい。", options: ["細菌(さいきん)をつけない、細菌(さいきん)をふやさない、細菌(さいきん)をころす", "手(て)を洗(あら)います、細菌(さいきん)を持(も)ちこまない、細菌(さいきん)をころす", "細菌(さいきん)をつけない、細菌(さいきん)をひろげない、細菌(さいきん)をやっつける"], answer: "細菌(さいきん)をつけない、細菌(さいきん)をふやさない、細菌(さいきん)をころす", image: null, audioFile: null, played: false },
-                    { question: "HACCPは英語(えいご)では何(なん)ですか。", options: ["Hazard Analysis and Cleanliness Control Point", "Hazard Analysis and Critical Control Point", "Hazard Analysis and Careful Control Point"], answer: "Hazard Analysis and Critical Control Point", image: null, audioFile: null, played: false },
-                    { question: "ノロウイルスをどのように予防(よぼう)しますか。", options: ["トイレの後(あと)の手洗(てあら)いはとても大切(たいせつ)です", "肉(にく)や貝類(かいるい)などを十分(じゅうぶん)に加熱(かねつ)しないで食(た)べます", "食(た)べる前(まえ)に手洗(てあら)いは必要(ひつよう)がない"], answer: "トイレの後(あと)の手洗(てあら)いはとても大切(たいせつ)です", image: null, audioFile: null, played: false },
-                    { question: "5Sの整頓(せいとん)とは何(なん)ですか。", options: ["整理(せいり)、整頓(せいとん)、清掃(せいそう)の3Sを徹底(てってい)すると清潔(せいけつ)になります", "もののおき場所(ばしょ)を決(き)め、使用後(しようご)は必(かなら)ず元(もと)の場所(ばしょ)に戻(もど)します", "必要(ひつよう)なものと不要(ふよう)なものとにわけ、不要(ふよう)なものを捨(す)てる"], answer: "もののおき場所(ばしょ)を決(き)め、使用後(しようご)は必(かなら)ず元(もと)の場所(ばしょ)に戻(もど)します", image: null, audioFile: null, played: false },
-                    { question: "手洗(てあら)いの方法(ほうほう)の9番目(ばんめ)のステップはどれですか。", options: ["手(て)のひら、指(ゆび)の覆面(ふくめん)（ふくめん）を洗(あら)う", "手(て)をふき乾燥(かんそう)させる", "洗浄剤(せんじょうざい)「石鹸(せっけん)など」を十分(じゅうぶん)な流水(りゅうすい)でよく洗(あら)い流(なが)す"], answer: "洗浄剤(せんじょうざい)「石鹸(せっけん)など」を十分(じゅうぶん)な流水(りゅうすい)でよく洗(あら)い流(なが)す", image: null, audioFile: null, played: false },
-                    { question: "水洗(すいせん)レバー、ドアのノブなど手指(しゅし)が触(ふ)れる場所(ばしょ)を何(なに)でふきあげますか。", options: ["流水(りゅうすい)", "塩素(えんそ)系(けい)殺菌剤(さっきんざい)", "専用(せんよう)洗剤(せんざい)"], answer: "塩素(えんそ)系(けい)殺菌剤(さっきんざい)", image: null, audioFile: null, played: false },
-                    { question: "まな板(いた)や包丁(ほうちょう)の使(つか)い方(かた)は何(なに)を基準(きじゅん)に分(わ)けるべきですか？正(ただ)しい答(こたえ)を選(えら)びなさい。", options: ["種類(しゅるい)によって分(わ)ける", "好(す)きなように使(つか)う", "使(つか)ったあと洗(あら)わない"], answer: "種類(しゅるい)によって分(わ)ける", image: null, audioFile: null, played: false },
-                    { question: "原材料(げんざいりょう)を受(う)け入(い)れる時(とき)に、有害(ゆうがい)な細菌(さいきん)が増殖(ぞうしょく)する可能性(かのうせい)がある、正(ただ)しいものはどれですか。", options: ["原材料(げんざいりょう)がくさっていない", "保存(ほぞん)方法(ほうほう)が守(まも)られている", "消費期限(しょうひきげん)がすぎている"], answer: "消費期限(しょうひきげん)がすぎている", image: null, audioFile: null, played: false },
-                    { question: "加熱(かねつ)しない食品(しょくひん)の管理(かんり)方法(ほうほう)として、正(ただ)しいものを一つ(ひとつ)選(えら)びなさい。", options: ["火(ひ)の強(つよ)さ", "冷蔵庫(れいぞうこ)から出(だ)したら、すぐに提供(ていきょう)します", "中心(ちゅうしん)温度(おんど)"], answer: "冷蔵庫(れいぞうこ)から出(だ)したら、すぐに提供(ていきょう)します", image: null, audioFile: null, played: false },
-                    { question: "次(つぎ)は冷蔵庫(れいぞうこ)や冷凍庫(れいとうこ)の温度(おんど)を確認(かくにん)する頻度(ひんど)です。正(ただ)しい答(こたえ)を選(えら)びなさい。", options: ["毎月(まいつき)を確認(かくにん)します", "毎週(まいしゅう)を確認(かくにん)します", "毎日(まいにち)を確認(かくにん)します"], answer: "毎日(まいにち)を確認(かくにん)します", image: null, audioFile: null, played: false },
-                    { question: "次(つぎ)の牛肉(ぎゅうにく)の部位(ぶい)の特徴(とくちょう)と主(おも)として適(てき)した料理(りょうり)の組(く)み合(あ)わせの中(なか)から、正(ただ)しいものを一つ(ひとつ)選(えら)びなさい。", options: ["赤身(あかみ)と脂肪(しぼう)がそうになっている - ステーキ", "きめが細(こま)かい。肉質(にくしつ)は最高(さいこう)です - 煮込(にこ)み料理(りょうり)", "きめの細(こま)かいやわらかな部位(ぶい)。揚(あ)げ物(もの)に適(てき)しています - ビーフカツ"], answer: "きめの細(こま)かいやわらかな部位(ぶい)。揚(あ)げ物(もの)に適(てき)しています - ビーフカツ", image: null, audioFile: null, played: false },
-                    { question: "次(つぎ)は豚肉(ぶたにく)の部位(ぶい)と特徴(とくちょう)です。正(ただ)しいものを選(えら)びなさい。", options: ["ロース - きめが細(こま)かく、適度(てきど)な脂肪(しぼう)でヒレと並(なら)んで最高(さいこう)部位(ぶい)", "かた - 赤身(あかみ)と脂肪(しぼう)がそうになっています、骨付(ほねつ)きのものはスペアリブと呼(よ)びます", "もも - きめはやや粗(あら)くかため、筋(すじ)を切(き)ってから調理(ちょうり)する必要(ひつよう)があります"], answer: "ロース - きめが細(こま)かく、適度(てきど)な脂肪(しぼう)でヒレと並(なら)んで最高(さいこう)部位(ぶい)", image: null, audioFile: null, played: false },
-                    { question: "次(つぎ)は鶏肉(とりにく)の部位(ぶい)の絵(え)です。正(ただ)しい名前(なまえ)を選(えら)びなさい。", options: ["てば (手羽(てば))", "むね (胸(むね))", "もも (腿(もも))"], answer: "もも (腿(もも))", image: "1.jpg", audioFile: null, played: false },
-                    { question: "次(つぎ)は冷凍(れいとう)製品(せいひん)の解凍(かいとう)方法(ほうほう)です。正(ただ)しいものはどれですか。", options: ["テーブルの上(うえ)に置(お)いておく", "冷蔵庫(れいぞうこ)または流水(りゅうすい)で解凍(かいとう)する", "冷凍庫(れいとうこ)に保管(ほかん)しておく"], answer: "冷蔵庫(れいぞうこ)または流水(りゅうすい)で解凍(かいとう)する", image: null, audioFile: null, played: false },
-                    { question: "以下(いか)は野菜(やさい)の代表的(だいひょうてき)な切(き)り方(かた)の絵(え)です。正(ただ)しいものはどれですか。", options: ["千切(せんぎ)り", "みじん切(ぎ)り", "小口切(こぐちぎ)り"], answer: "千切(せんぎ)り", image: "2.jpg", audioFile: null, played: false },
-                    { question: "以下(いか)はりんごの褐変(かっぺん)防止(ぼうし)についての説明(せつめい)です。正(ただ)しいものはどれですか。", options: ["水(みず)につける", "食塩水(しょくえんすい)につける", "酢水(す)につける"], answer: "食塩水(しょくえんすい)につける", image: null, audioFile: null, played: false },
-                    { question: "魚(さかな)の代表的(だいひょうてき)なさばき方(かた)の説明(せつめい)として、正(ただ)しいものを一つ(ひとつ)選(えら)びなさい。", options: ["加工(かこう)されていない状態(じょうたい)", "右肩(みぎかた)、左肩(ひだりかた)、内臓(ないぞう)を取(と)り除(のぞ)きます", "右身(みぎみ)、左身(ひだりみ)、中骨(なかぼね)の3つに切(き)り分(わ)ける"], answer: "右身(みぎみ)、左身(ひだりみ)、中骨(なかぼね)の3つに切(き)り分(わ)ける", image: null, audioFile: null, played: false },
-                    { question: "加熱(かねつ)した油(あぶら)で揚(あ)げ物(もの)をするとき、必要(ひつよう)な温度(おんど)は何度(なんど)ですか。", options: ["150°C", "180°C", "165°C"], answer: "180°C", image: null, audioFile: null, played: false },
-                    { question: "野菜(やさい)の名前(なまえ)を選択(せんたく)してください。", options: ["ねぎ", "ピーマン", "なす"], answer: "なす", image: "3.jpg", audioFile: null, played: false },
-                    { question: "お湯(ゆ)をわかした蒸気(じょうき)「水蒸気(すいじょうき)」を使(つか)う料理(りょうり)の方法(ほうほう)として、何(なん)ですか。", options: ["蒸(む)す", "煮(に)る", "茹(ゆ)でる"], answer: "蒸(む)す", image: null, audioFile: null, played: false },
-                    { question: "いくつもの食材(しょくざい)を一つ(ひとつ)にまぜる調理(ちょうり)の方法(ほうほう)は何(なん)ですか。", options: ["揚(あ)げる", "整形(せいけい)", "和(あ)える"], answer: "和(あ)える", image: null, audioFile: null, played: false },
-                    { question: "スライサーを洗浄(せんじょう)するときの主(おも)な注意事項(ちゅういじこう)は何(なん)ですか。", options: ["電源(でんげん)を切(き)りません", "プラグを抜(ぬ)きません", "刃(は)の回転(かいてん)が完全(かんぜん)に停止(ていし)してから作業(さぎょう)をします"], answer: "刃(は)の回転(かいてん)が完全(かんぜん)に停止(ていし)してから作業(さぎょう)をします", image: null, audioFile: null, played: false },
-                    { question: "製氷器(せいひょうき)を(下(した)から)選(えら)んでください。", options: ["(A)", "(B)", "(C)"], answer: "(B)", image: "4.jpg", audioFile: null, played: false },
-                    { question: "めん類(るい)を茹(ゆ)でる機器(きき)。この機器(きき)はどれですか。", options: ["(A)", "(B)", "(C)"], answer: "(C)", image: "5.jpg", audioFile: null, played: false },
-                    { question: "赤外線(せきがいせん)で原材料(げんざいりょう)や食品(しょくひん)などの表面(ひょうめん)温度(おんど)をはかります。主(おも)な機器(きき)は何(なん)ですか。", options: ["赤外線(せきがいせん)放射(ほうしゃ)温度計(おんどけい)", "中心(ちゅうしん)温度計(おんどけい)", "冷蔵(れいぞう)、冷凍庫(れいとうこ)用(よう)温度計(おんどけい)"], answer: "赤外線(せきがいせん)放射(ほうしゃ)温度計(おんどけい)", image: null, audioFile: null, played: false },
-                    { question: "以下(いか)は重(おも)たい荷物(にもつ)の持(も)ち上(あ)げ方(かた)の例(れい)です。正(ただ)しいものはどれですか。", options: ["(A)", "(B)", "(C)"], answer: "(C)", image: "6.jpg", audioFile: null, played: false },
-                    { question: "以下(いか)はQSCAにおける顧客(こきゃく)満足(まんぞく)の要因(よういん)です。\"Q\"は何(なん)という意味(いみ)ですか。", options: ["接客(せっきゃく)サービス", "料理(りょうり)の品質(ひんしつ)", "雰囲気(ふんいき)"], answer: "料理(りょうり)の品質(ひんしつ)", image: null, audioFile: null, played: false },
-                    { question: "お見送(みおく)りやお詫(わ)びをするとき、表(あらわ)すために使(つか)われる主(おも)な目的(もくてき)のお辞儀(おじぎ)はどれですか。", options: ["会釈(えしゃく)", "敬礼(けいれい)", "最敬礼(さいけいれい)"], answer: "最敬礼(さいけいれい)", image: null, audioFile: null, played: false },
-                    { question: "身(み)だしなみについて、主(おも)な注意事項(ちゅういじこう)は正(ただ)しいものを一つ(ひとつ)選(えら)びなさい。", options: ["歯(は)はきれいにみがき、口臭(こうしゅう)に気(き)をつけない", "サンダルを使用(しよう)しましょう", "きちんと整髪(せいかつ)し、フケに気(き)をつけます"], answer: "きちんと整髪(せいかつ)し、フケに気(き)をつけます", image: null, audioFile: null, played: false },
-                    { question: "ある人(ひと)が料理(りょうり)を準備(じゅんび)しています。下(した)の写真(しゃしん)から考(かんが)えられる問題点(もんだいてん)は何(なん)ですか。", options: ["装飾品(そうしょくひん)華美(かび)な時計(とけい)はつけます", "たくさん調味料(ちょうみりょう)をつけます", "長(なが)い髪(かみ)を結(ゆ)ばない"], answer: "装飾品(そうしょくひん)華美(かび)な時計(とけい)はつけます", image: "7.jpg", audioFile: null, played: false },
-                    { question: "法律(ほうりつ)で表示(ひょうじ)することが義務(ぎむ)つけられているアレルギー物質(ぶっしつ)はどれですか。", options: ["野菜(やさい)", "卵(たまご)", "水(みず)"], answer: "卵(たまご)", image: null, audioFile: null, played: false },
-                    { question: "現在(げんざい)日本(にほん)で最も(もっとも)使(つか)われている札(さつ)は何(なん)ですか。", options: ["(A)", "(B)", "(C)"], answer: "(A)", image: "8.jpg", audioFile: null, played: false },
-                    { question: "食事(しょくじ)を終(お)わったサインとして正(ただ)しいナイフとフォークの置(お)き方(かた)はどれですか。", options: ["(A)", "(B)", "(C)"], answer: "(A)", image: "9.jpg", audioFile: null, played: false },
-                    { question: "お客様(きゃくさま)が手(て)を振(ふ)って従業員(じゅうぎょういん)に食(た)べ物(もの)を注文(ちゅうもん)するように頼(たの)んだ場合(ばあい)、従業員(じゅうぎょういん)は何(なに)をすべきでしょうか。", options: ["お客様(きゃくさま)をお待(ま)ちしております", "お客様(きゃくさま)から注文(ちゅうもん)を承(うけたまわ)っております", "レジの近(ちか)くに止(と)まっています"], answer: "お客様(きゃくさま)から注文(ちゅうもん)を承(うけたまわ)っております", image: null, audioFile: null, played: false },
-                    { question: "イライラをどのように説明(せつめい)しますか。正(ただ)しいものを一つ(ひとつ)選(えら)びなさい。", options: ["床(ゆか)は乾(かわ)いており、よく整理(せいり)", "調理(ちょうり)された食品(しょくひん)のせいで床(ゆか)が汚(よご)れている", "調理場(ちょうりば)は5Sを実施(じっし)します"], answer: "調理(ちょうり)された食品(しょくひん)のせいで床(ゆか)が汚(よご)れている", image: "10.jpg", audioFile: null, played: false },
-                    { question: "これは主(おも)なQRコード決済(けっさい)の中(なか)で、正(ただ)しいものはどれですか。", options: ["Suica、Origami", "LinePay、楽天(らくてん)ペイ", "VISA、WAON"], answer: "LinePay、楽天(らくてん)ペイ", image: null, audioFile: null, played: false },
-                    { question: "ある人(ひと)は午前(ごぜん)10時(じ)35分(ぷん)にご飯(はん)を炊(た)き始(はじ)めたが、きちんと炊(た)くのに70分(ぷん)かかりました。その人(ひと)がご飯(はん)を炊(た)き終(お)えた正確(せいかく)な時間(じかん)を下(した)から選(えら)んでください。", options: ["午前(ごぜん)11時(じ)15分(ふん)", "午前(ごぜん)11時(じ)35分(ふん)", "午前(ごぜん)11時(じ)45分(ふん)"], answer: "午前(ごぜん)11時(じ)45分(ふん)", image: null, audioFile: null, played: false },
-                    { question: "賞味期限(しょうみきげん)は7月(がつ)12日(にち)から8月(がつ)21日(にち)までです。厨房(ちゅうぼう)のルールにより、開店日(かいてんび)から10日(か)以内(いない)でご利用(りよう)いただけます。7月(がつ)25日(にち)にオープンしました。いつまで使(つか)えますか。", options: ["8月(がつ)2日(ふつか)", "8月(がつ)3日(みっか)", "8月(がつ)4日(よっか)"], answer: "8月(がつ)3日(みっか)", image: null, audioFile: null, played: false },
-                    { question: "1人(ひとり)で30分(ぷん)で90ハンバーガーがつくれます。15分(ぷん)450ハンバーガーを作(つく)るのに何人(なんにん)必要(ひつよう)ですか。", options: ["10人(にん)", "5人(にん)", "15人(にん)"], answer: "10人(にん)", image: null, audioFile: null, played: false }
+                    {
+                        question: "",
+                        options: [
+                            "",
+                            "",
+                            "",
+                            ""
+                        ],
+                        answer: "）",
+                        image: null, audioFile: null, played: false
+                    },
                 ]
             },
 
-            // --- UJIAN 11: SSW BUILDING CLEANING (PAKET 1 - 45 SOAL) ---,
-            // --- UJIAN 11: SSW BUILDING CLEANING (PAKET 1 = 45, PAKET 2 = 40, PAKET 3 = 40) ---
+
             'building_cleaning_1': {
                 name: 'Ujian 11: Building Cleaning - Paket 1',
+                //label: " ",//ganti sesuai jenis soal, apa kotoba/TO dll
                 time: 2400,
+                locked: true, //jika diisi true ,maka akan terkunci //
                 questions: [
                     {
                         question: "建物（たてもの）を 使（つか）う 人（ひと）の ために 清掃（せいそう）を 行（おこな）う、基本的（きほんてき）な 4つの 目的（もくてき）の 組（く）み合（あ）わせは どれですか。",
@@ -3276,45 +3272,251 @@
             document.getElementById('main-menu').style.display = 'block';
             document.getElementById('main-title').textContent = 'Simulasi Ujian by Adion Course';
         }
+const SSW_CATEGORY_CONFIG = {
+    jft_a2: {
+        title: 'Simulasi JFT A2',
+        subtitle: 'JFT-Basic A2',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    kaigo_indonesia: {
+        title: 'Simulasi Kaigo Indonesia',
+        subtitle: 'Kaigo Indonesia',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    kaigo_jepang: {
+        title: 'Simulasi SSW Kaigo Jepang',
+        subtitle: 'SSW Kaigo',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    konstruksi: {
+        title: 'Simulasi SSW Konstruksi',
+        subtitle: 'SSW Konstruksi',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    perakitan_elektronik: {
+        title: 'Simulasi SSW Perakitan Elektronik',
+        subtitle: 'SSW Perakitan Elektronik',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    pertanian: {
+        title: 'Simulasi SSW Pertanian',
+        subtitle: 'SSW Pertanian',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    restoran: {
+        title: 'Simulasi SSW Restoran',
+        subtitle: 'SSW Restoran',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    pengolahan_makanan: {
+        title: 'Simulasi SSW Pengolahan Makanan',
+        subtitle: 'SSW Pengolahan Makanan',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    hotel: {
+        title: 'Simulasi SSW Hotel',
+        subtitle: 'SSW Hotel',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    perawatan_mobil: {
+        title: 'Simulasi SSW Perawatan Mobil',
+        subtitle: 'SSW Perawatan Mobil',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    building_cleaning: {
+        title: 'Ujian 11: Simulasi SSW Building Cleaning',
+        subtitle: 'SSW Building Cleaning',
+        totalPackages: typeof TOTAL_BC_PACKAGES !== 'undefined' ? TOTAL_BC_PACKAGES : 10,
+        timeMinutes: 40
+    },
+    logistik: {
+        title: 'Simulasi SSW Logistik',
+        subtitle: 'SSW Logistik',
+        totalPackages: 10,
+        timeMinutes: 40
+    },
+    budidaya_perikanan: {
+        title: 'Simulasi SSW Budidaya Perikanan',
+        subtitle: 'SSW Budidaya Perikanan',
+        totalPackages: 10,
+        timeMinutes: 40
+    }
+};
+function openPackages(category) {
+    const cfg = SSW_CATEGORY_CONFIG[category];
+    if (!cfg) return;
 
-        function openPackages(category) {
-            if (category === 'building_cleaning') {
-                document.getElementById('main-menu').style.display = 'none';
-                document.getElementById('quiz-container').style.display = 'none';
-                document.getElementById('results').style.display = 'none';
-                document.getElementById('sidebar-panel').style.display = 'none';
-                document.getElementById('sub-menu').style.display = 'block';
-                document.getElementById('sub-menu-title').textContent = 'Ujian 11: Simulasi SSW Building Cleaning';
+    document.getElementById('main-menu').style.display = 'none';
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('sidebar-panel').style.display = 'none';
+    document.getElementById('sub-menu').style.display = 'block';
+    document.getElementById('sub-menu-title').textContent = cfg.title;
 
-                const grid = document.getElementById('package-card-grid');
-                grid.innerHTML = '';
+    const grid = document.getElementById('package-card-grid');
+    grid.innerHTML = '';
 
-                for (let i = 1; i <= TOTAL_BC_PACKAGES; i++) {
-                    const pkgKey = `building_cleaning_${i}`;
-                    const qCount = EXAM_DATA[pkgKey] && Array.isArray(EXAM_DATA[pkgKey].questions)
-                        ? EXAM_DATA[pkgKey].questions.length
-                        : 0;
+    for (let i = 1; i <= cfg.totalPackages; i++) {
+        const pkgKey = `${category}_${i}`;
+        const pkgObj = EXAM_DATA[pkgKey];
+        const qCount = pkgObj && Array.isArray(pkgObj.questions)
+            ? pkgObj.questions.length
+            : 0;
+        const status = typeof getPackageStatus === 'function'
+            ? getPackageStatus(pkgKey)
+            : {
+                state: qCount === 0 ? 'unavailable' : 'available',
+                label: qCount === 0 ? '🔒 Belum Tersedia' : '✓ Tersedia',
+                unlockedClass: qCount === 0 ? '' : 'unlocked'
+                
+            };
 
-                    const card = document.createElement('div');
-                    card.className = 'exam-card';
-                    card.innerHTML = `
-                        <h3>Paket ${i}</h3>
-                        <p>SSW Building Cleaning</p>
-                        <p>Jumlah Soal: ${qCount} | Waktu: 40 Menit</p>
-                    `;
-                    card.onclick = () => {
-                        if (qCount === 0) {
-                            alert(`Paket ${i} belum memiliki soal!`);
-                            return;
-                        }
-                        startQuiz(pkgKey);
-                    };
-                    grid.appendChild(card);
-                }
+        const card = document.createElement('div');
+        card.className = 'exam-card';
+        card.innerHTML = `
+            <h3>Paket ${i}</h3>
+${pkgObj && pkgObj.label ? `<p style="font-weight:600;color:#2563eb;margin:2px 0 6px;">${pkgObj.label}</p>` : ''}
+            <p>${cfg.subtitle}</p>
+            <p>Jumlah Soal: ${qCount} | Waktu: ${cfg.timeMinutes} Menit</p>
+            <span class="lock-badge ${status.unlockedClass}">${status.label}</span>
+        `;
+        card.onclick = () => {
+            if (status.state === 'unavailable' || qCount === 0) {
+                alert(`Paket ${i} belum memiliki soal!`);
+                return;
+            }
+            if (status.state === 'locked') {
+                requestUnlock(pkgKey, pkgObj, () => openPackages(category));
+                return;
+            }
+            startQuiz(pkgKey);
+        };
+        grid.appendChild(card);
+    }
+}
+const VIP_MASTER_CODE = "ADIONVIP";
+const UNLOCK_STORAGE_KEY = "adion_unlocked_exams_v1";
+
+function getUnlockedList() {
+    try { return JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]"); }
+    catch (e) { return []; }
+}
+
+function saveUnlockedKey(key) {
+    const list = getUnlockedList();
+    if (!list.includes(key)) {
+        list.push(key);
+        localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify(list));
+    }
+}
+
+const sessionUnlockedPackages = new Set();
+
+function isExamUnlocked(examKey, examObj) {
+    if (!examObj || !examObj.locked) return true;
+    return sessionUnlockedPackages.has(examKey) || sessionUnlockedPackages.has("__ALL_VIP__");
+}
+
+
+function requestUnlock(pkgKey, pkgObj, onSuccess) {
+    const code = prompt("Masukkan kode akses VIP:");
+    if (code === null) return;
+
+    const cleanCode = code.trim();
+    const validPkgCode = pkgObj && pkgObj.unlockCode ? String(pkgObj.unlockCode) : "";
+    const validAllCode = typeof VIP_ALL_ACCESS_CODE !== "undefined" ? String(VIP_ALL_ACCESS_CODE) : "";
+
+    if (cleanCode && (cleanCode === validPkgCode || cleanCode === validAllCode)) {
+        if (cleanCode === validAllCode) {
+            sessionUnlockedPackages.add("__ALL_VIP__");
+        } else {
+            sessionUnlockedPackages.add(pkgKey);
+        }
+
+        alert("Kode VIP diterima! Paket terbuka untuk sesi ini.");
+
+        if (typeof onSuccess === "function") {
+            onSuccess();
+        }
+    } else {
+        alert("Kode salah! Hubungi admin Adion Course untuk kode akses");
+    }
+}
+function refreshMainMenuLocks() {
+    const cards = document.querySelectorAll("#main-menu .exam-card");
+
+    cards.forEach((card) => {
+        const onclickAttr = card.getAttribute("onclick") || "";
+        const match = onclickAttr.match(/startQuiz\(['"]([^'"]+)['"]\)/);
+
+        let isUnavailable = onclickAttr.includes("belum tersedia");
+        let isLockedVip = false;
+
+        if (match) {
+            const examKey = match[1];
+            const examObj = EXAM_DATA[examKey];
+
+            if (!examObj || !Array.isArray(examObj.questions) || examObj.questions.length === 0) {
+                isUnavailable = true;
+            } else if (typeof isExamUnlocked === "function" && !isExamUnlocked(examKey, examObj)) {
+                isLockedVip = true;
             }
         }
 
+        let badge = card.querySelector(".lock-badge");
+        if (!badge) {
+            badge = document.createElement("span");
+            badge.className = "lock-badge";
+            card.appendChild(badge);
+        }
+
+        if (isUnavailable) {
+            badge.className = "lock-badge";
+            badge.textContent = "🔒 Belum Tersedia";
+        } else if (isLockedVip) {
+            badge.className = "lock-badge";
+            badge.textContent = "🔒 Terkunci (VIP)";
+        } else {
+            badge.className = "lock-badge unlocked";
+            badge.textContent = "✓ Tersedia";
+        }
+    });
+}
+
+window.addEventListener("DOMContentLoaded", refreshMainMenuLocks);
+
+function getPackageStatus(pkgKey) {
+    const pkgObj = EXAM_DATA[pkgKey];
+    const hasQuestions = Boolean(pkgObj && Array.isArray(pkgObj.questions) && pkgObj.questions.length > 0);
+
+    if (!hasQuestions) {
+        return { state: "unavailable", label: "🔒 Belum Tersedia", unlockedClass: "" };
+    }
+    if (typeof isExamUnlocked === "function" && !isExamUnlocked(pkgKey, pkgObj)) {
+        return { state: "locked", label: "🔒 Terkunci (VIP)", unlockedClass: "" };
+    }
+    return { state: "available", label: "✓ Tersedia", unlockedClass: "unlocked" };
+}
         function startQuiz(examKey) {
+            const targetExam = EXAM_DATA[examKey];
+if (!targetExam) {
+    alert("Ujian ini belum tersedia! Tambahkan data soal di JavaScript.");
+    return;
+}
+if (!isExamUnlocked(examKey, targetExam)) {
+    requestUnlock(examKey, targetExam, () => startQuiz(examKey));
+    return;
+}
             const exam = EXAM_DATA[examKey];
             if (!exam || !Array.isArray(exam.questions) || exam.questions.length === 0) {
                 alert('Ujian ini belum tersedia atau belum ada soalnya!');
